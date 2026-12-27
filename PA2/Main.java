@@ -8,9 +8,6 @@ import java.util.List;
  *
  * Usage:
  *   java Main <diagnostic_catalogue.xml> <diagnostic_requests.xml>
- *
- * You may add private helper methods if needed,
- * but do NOT change the main method signature.
  */
 public class Main {
 

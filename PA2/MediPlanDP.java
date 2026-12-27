@@ -5,8 +5,6 @@ import java.util.*;
  *
  * Contains all dynamic programming logic for MediPlan.
  *
- * You will implement the following methods in this class:
- *
  * Step 3 -- computeBurdenTopDown() and its helper computeSamples()
  * Top-down memoized DP. Computes the patient burden (number of distinct
  * non-NONE sample types) for a single target
@@ -28,7 +26,7 @@ import java.util.*;
 public class MediPlanDP {
 
     // =========================================================================
-    // Fields -- do NOT change names or types
+    // Fields
     // =========================================================================
 
     /**
@@ -61,7 +59,7 @@ public class MediPlanDP {
     private List<String> topoOrder = new ArrayList<>();
 
     // =========================================================================
-    // Constructor -- do NOT change
+    // Constructor
     // =========================================================================
 
     public MediPlanDP(DiagnosticCatalogue catalogue) {
@@ -69,7 +67,7 @@ public class MediPlanDP {
     }
 
     // =========================================================================
-    // Step 3 -- TODO: implement computeBurdenTopDown and computeSamples
+    // Step 3 -- patient burden (top-down DP)
     // =========================================================================
 
     /**
@@ -83,16 +81,11 @@ public class MediPlanDP {
      * This method must print the header, the call trace (produced by the helper),
      * the summary line, and the footer.
      *
-     * Expected output format -- see assignment specification for full detail.
-     *
      * @param targetId the test ID requested as single_target
      */
     public void computeBurdenTopDown(String targetId) {
         System.out.println("##PATIENT BURDEN ANALYSIS (Top-Down DP)##");
 
-        // TODO
-        // Use computeSamples function
-        // Use System.out.println("Patient burden for " + targetId + ": "....;
         Set<String> samples = computeSamples(targetId, 0);
         System.out.println();
         System.out.println("Patient burden for " + targetId + ": " + samples.size() + " sample type(s): " + sortedSetString(samples));
@@ -110,22 +103,11 @@ public class MediPlanDP {
      * For a RAW test result, print the result on a new line at the same indent.
      * For a DERIVED/COMPOSITE result, print "<id> memoized -> [...]".
      *
-     * See the assignment specification for the exact expected output.
-     *
      * @param testId the test whose sample set we want
      * @param depth  current recursion depth (used only for indentation)
      * @return the set of distinct non-NONE sample types reachable from testId
      */
     private Set<String> computeSamples(String testId, int depth) {
-        // TODO: implement the memoized recursive computation
-
-        // Use:
-        // System.out.print(indent + "Called computeSamples(" + testId + ")");
-        // System.out.println(" -> MEMOIZED " + ...);
-        // System.out.println(indent + testId + " -> {} (NONE, not counted)");
-        // System.out.println(indent + testId + " -> " + ...);
-        // System.out.println(indent + testId + " memoized -> " + ...);
-
         String indent = " ".repeat(depth * 2);
         System.out.print(indent + "Called computeSamples(" + testId + ")");
 
@@ -157,7 +139,7 @@ public class MediPlanDP {
     }
 
     // =========================================================================
-    // Step 4 -- TODO: implement computeCostBottomUp, topologicalSort, dfsFinish
+    // Step 4 -- hospital cost (bottom-up DP)
     // =========================================================================
 
     /**
@@ -170,26 +152,12 @@ public class MediPlanDP {
      * 2. Derive a topological ordering of those tests (call topologicalSort()).
      * 3. Print the topological order.
      * 4. Fill costTable in topological order using the recurrence:
-     *
-     * Expected output format -- see assignment specification for full detail.
+     *    total(test) = own cost + sum of the totals of its inputs
      *
      * @param targetIds list of test IDs from the all_targets request field
      */
     public void computeCostBottomUp(List<String> targetIds) {
         System.out.println("##HOSPITAL COST ANALYSIS (Bottom-Up DP)##");
-
-        // TODO: implement Step 4
-        //
-        // Use:
-        // System.out.println("Topological order: " + String.join(", ", topoOrder));
-        // System.out.printf("Computing %-25s collection_cost = %-6d total: %d%n",testId
-        // + ":"...
-        // System.out.printf("Computing %-25s processing_cost = %-15s total:
-        // %d%n",testId + ":"...
-        // COMPOSITE: no processing cost, show just dependency sum
-        // System.out.printf("Computing %-25s cost = %-15s total: %d%n",testId + ":"....
-        // System.out.println("Results:");
-        // System.out.printf(" %-28s naive hospital cost: %d%n",...
 
         Set<String> allReachable = new LinkedHashSet<>();
         for (String targetId : targetIds) {
@@ -261,8 +229,6 @@ public class MediPlanDP {
      * @return list of test IDs in topological order (dependencies first)
      */
     public List<String> topologicalSort(Set<String> reachable) {
-        // TODO: implement topological sort via DFS
-
         Set<String> visited = new LinkedHashSet<>();
         Deque<String> finishStack = new ArrayDeque<>();
 
@@ -291,7 +257,6 @@ public class MediPlanDP {
      */
     private void dfsFinish(String testId, Set<String> reachable,
             Set<String> visited, Deque<String> finishStack) {
-        // TODO: implement DFS
         visited.add(testId);
         DiagnosticCatalogue.Test t = catalogue.getTest(testId);
         for (String inputId : t.inputs) {
@@ -303,7 +268,7 @@ public class MediPlanDP {
     }
 
     // =========================================================================
-    // TODO: implement collectReachable
+    // Graph utility
     // =========================================================================
 
     /**
@@ -317,7 +282,6 @@ public class MediPlanDP {
      * @param reachable the set to populate with reachable test IDs
      */
     private void collectReachable(String startId, Set<String> reachable) {
-        // TODO: implement iterative DFS reachability collection
         Deque<String> stack = new ArrayDeque<>();
         stack.push(startId);
         while (!stack.isEmpty()) {
@@ -334,7 +298,7 @@ public class MediPlanDP {
     }
 
     // =========================================================================
-    // Step 5 -- TODO: implement buildDiagnosticPlan
+    // Step 5 -- diagnostic plan
     // =========================================================================
 
     /**
@@ -354,31 +318,11 @@ public class MediPlanDP {
      * sharing)
      * - Optimized hospital cost: flat sum of added costs, each test counted once
      *
-     * Expected output format -- see assignment specification for full detail.
-     *
      * @param targetId the single target for which to build the plan
      * @return the optimized hospital cost (flat sum of cost across execution plan)
      */
     public int buildDiagnosticPlan(String targetId) {
         System.out.println("##DIAGNOSTIC PLAN##");
-
-        // TODO: implement Step 5
-        //
-        // Use:
-        // System.out.println("Target: " + targetId + " (" + target.name + ")");
-        // System.out.println("Patient burden: " + ...+ " sample type(s) required");
-        // System.out.println(" Procedures: " + ...));
-        // System.out.println("Execution order (hospital cost optimized):");
-        /**
-         * String annotation = "";
-         * if (t.isRaw() && !"NONE".equalsIgnoreCase(sampleType)) {
-         * annotation = " <- " + sampleType + " sample";
-         * }
-         * System.out.printf(" [%2d] %-28s %-12s cost: %2d%s%n",
-         * step++, id, "[" + type + "]", cost, annotation);
-         */
-        // System.out.println("Naive hospital cost: " + ...);
-        // System.out.println("Optimized hospital cost: " + ...);
 
         DiagnosticCatalogue.Test target = catalogue.getTest(targetId);
         System.out.println("Target: " + targetId + " (" + target.name + ")");
@@ -429,7 +373,7 @@ public class MediPlanDP {
     }
 
     // =========================================================================
-    // Provided helper -- do NOT modify
+    // Execution order (provided with the course starter code)
     // =========================================================================
 
     /**
@@ -438,9 +382,7 @@ public class MediPlanDP {
      * The list contains every test reachable from targetId, in topological
      * order -- all dependencies of a test appear before the test itself.
      *
-     * PROVIDED IN FULL -- used by the autograder to verify Step 5.
      * Must be called after computeCostBottomUp() so that topoOrder is populated.
-     * Do NOT modify.
      *
      * @param targetId the target test for which to return the execution order
      * @return list of test IDs in topological order, filtered to reachable set
@@ -457,7 +399,7 @@ public class MediPlanDP {
     }
 
     // =========================================================================
-    // Utility -- provided in full, use freely
+    // Formatting helpers (provided with the course starter code)
     // =========================================================================
 
     private String procedureLabel(String sampleType) {
@@ -477,7 +419,6 @@ public class MediPlanDP {
      * Returns a sorted, bracket-enclosed string representation of a set.
      * Example: {"URINE", "BLOOD"} -> "[BLOOD, URINE]"
      *
-     * PROVIDED IN FULL. Use whenever you need to print a sample set.
      */
     protected String sortedSetString(Set<String> set) {
         List<String> list = new ArrayList<>(set);

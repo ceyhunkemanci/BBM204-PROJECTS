@@ -18,7 +18,7 @@ import java.util.*;
 public class DiagnosticCatalogue {
 
     // =========================================================================
-    // Inner class -- do NOT change field names or types
+    // Inner class
     // =========================================================================
     /**
      * Represents a single diagnostic test in the catalogue.
@@ -73,7 +73,7 @@ public class DiagnosticCatalogue {
     }
 
     // =========================================================================
-    // Fields -- do NOT change names or types
+    // Fields
     // =========================================================================
     /**
      * All tests in the catalogue, keyed by test ID.
@@ -83,7 +83,7 @@ public class DiagnosticCatalogue {
     private Map<String, Test> tests = new LinkedHashMap<>();
 
     // =========================================================================
-    // Step 1 -- TODO: implement this method
+    // Step 1 -- XML loading
     // =========================================================================
     /**
      * Parses diagnostic_catalogue.xml and populates the tests map.
@@ -102,7 +102,6 @@ public class DiagnosticCatalogue {
      * @param filePath path to diagnostic_catalogue.xml
      */
     public void loadFromXML(String filePath) {
-        // TODO: implement Step 1
         try {
             DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
             DocumentBuilder builder = factory.newDocumentBuilder();
@@ -138,7 +137,7 @@ public class DiagnosticCatalogue {
     }
 
     // =========================================================================
-    // Step 2 -- TODO: implement this method
+    // Step 2 -- processing costs
     // =========================================================================
     /**
      * Computes and assigns processing_cost for every DERIVED test.
@@ -159,9 +158,6 @@ public class DiagnosticCatalogue {
     public void computeDerivedCosts() {
         System.out.println("##COST COMPUTATION##");
 
-        // TODO: implement Step 2
-        // Use System.out.printf("%-25s processing_cost: %d%n", id, cost);
-
         for (Test t : tests.values()) {
             if (t.isDerived()) {
                 Set<String> distinctSampleTypes = new LinkedHashSet<>();
@@ -181,7 +177,7 @@ public class DiagnosticCatalogue {
     }
 
     // =========================================================================
-    // Accessors -- do NOT change these
+    // Accessors
     // =========================================================================
 
     /** Returns the Test object for the given ID, or null if not found. */

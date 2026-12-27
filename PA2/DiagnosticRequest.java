@@ -39,11 +39,6 @@ public class DiagnosticRequest {
         DiagnosticRequest req = new DiagnosticRequest();
         req.allTargets = new ArrayList<>();
 
-        /**
-         * TODO: Parse the given XML file
-         * return a populated DiagnosticRequest
-         * set singleTarget and allTargets
-         */
         try {
             DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
             DocumentBuilder builder = factory.newDocumentBuilder();
