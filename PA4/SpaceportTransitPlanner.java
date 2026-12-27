@@ -12,14 +12,14 @@ public class SpaceportTransitPlanner {
     }
 
     void addUndirected(Station a, Station b, double speed) {
-        // TODO: Add bidirectional walking edge
+        // Add bidirectional walking edge
         double w = dist(a, b) / speed;
         a.edges.add(new Edge(b, w));
         b.edges.add(new Edge(a, w));
     }
 
     void addDirected(Station a, Station b, double speed) {
-        // TODO: Add directed shuttle edge
+        // Add directed shuttle edge
         double w = dist(a, b) / speed;
         a.edges.add(new Edge(b, w));
     }
@@ -27,7 +27,6 @@ public class SpaceportTransitPlanner {
     public List<RouteInstruction> solve(SpaceportTransitNetwork net) {
         List<RouteInstruction> route = new ArrayList<>();
 
-        // TODO:
         // 1. Build graph
         List<Station> allStations = new ArrayList<>();
         allStations.add(net.start);
@@ -106,7 +105,7 @@ public class SpaceportTransitPlanner {
     }
 
     public void print(List<RouteInstruction> r) {
-        // TODO: Print route exactly in required format
+        // Print route exactly in required format
         double total = 0;
         for (RouteInstruction inst : r)
             total += inst.t;

@@ -15,7 +15,7 @@ public class LaunchPlan {
      * You should consider dependency constraints between operations.
      */
     public int[] earliest() {
-        // TODO: Implement topological sorting + scheduling
+        // Topological sorting + scheduling
 
         int maxCode = 0;
         for (Operation op : ops) {
@@ -75,7 +75,7 @@ public class LaunchPlan {
      * Computes total time required to complete all operations.
      */
     public int total(int[] schedule) {
-        // TODO: Compute maximum finish time
+        // Compute maximum finish time
         int max = 0;
         for (Operation op : ops) {
             int finishTime = schedule[op.code] + op.time;
@@ -108,7 +108,6 @@ public class LaunchPlan {
         System.out.printf("%-8s%-35s%-8s%-8s\n", "Code", "Operation", "Begin", "Finish");
         printLine(width);
 
-        // TODO:
         // Print each operation with:
         // code, label, start time, finish time
 
@@ -118,7 +117,6 @@ public class LaunchPlan {
 
         printLine(width);
 
-        // TODO:
         // Print total duration in format:
         // Launch-ready in X hour(s).
         

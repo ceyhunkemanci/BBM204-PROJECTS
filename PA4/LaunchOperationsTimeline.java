@@ -6,7 +6,7 @@ public class LaunchOperationsTimeline {
 
     public List<LaunchPlan> readXML(String file) {
         List<LaunchPlan> list = new ArrayList<>();
-        // TODO: Parse XML and populate launch plans
+        // Parse XML and populate launch plans
         try {
             DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
             DocumentBuilder builder = factory.newDocumentBuilder();
@@ -48,7 +48,7 @@ public class LaunchOperationsTimeline {
 
 
     public void printTimeline(List<LaunchPlan> plans) {
-        // TODO: Iterate and print each plan
+        // Iterate and print each plan
 
         for (LaunchPlan plan : plans) {
             plan.print();

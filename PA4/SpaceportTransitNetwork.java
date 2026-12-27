@@ -21,7 +21,7 @@ public class SpaceportTransitNetwork {
     }
 
     double getDouble(String v) {
-        // TODO: Regex for double
+        // Regex for double
         Pattern p = Pattern.compile(v + "\\s*=\\s*([-+]?[0-9]*\\.?[0-9]+)");
         Matcher m = p.matcher(content);
         if (m.find()) {
@@ -31,7 +31,7 @@ public class SpaceportTransitNetwork {
     }
 
     Point getPoint(String v) {
-        // TODO: Regex for point (x,y)
+        // Regex for point (x,y)
         Pattern p = Pattern.compile(v + "\\s*=\\s*\\(\\s*([-+]?[0-9]+)\\s*,\\s*([-+]?[0-9]+)\\s*\\)");
         Matcher m = p.matcher(content);
         if (m.find()) {
@@ -43,7 +43,7 @@ public class SpaceportTransitNetwork {
     List<ShuttleCorridor> parseCorridors() {
         int numCorridors = getInt("num_shuttle_corridors");
         List<ShuttleCorridor> list = new ArrayList<>();
-        // TODO: Parse corridor names and stations
+        // Parse corridor names and stations
         Pattern pName = Pattern.compile("corridor_name\\s*=\\s*\"([^\"]+)\"");
         Matcher mName = pName.matcher(content);
         Pattern pStat = Pattern.compile(
@@ -68,7 +68,7 @@ public class SpaceportTransitNetwork {
     }
 
     void readInput(String f) {
-        // TODO: Read file and initialize variables
+        // Read file and initialize variables
         try {
             content = new String(java.nio.file.Files.readAllBytes(java.nio.file.Paths.get(f)));
         } catch (Exception e) {
